@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- bản chụp -->
+<script>
+/* Cửa sổ xem nhanh trong ứng dụng chat mở trang thành bản chụp (địa chỉ data:), các tệp 3D không được nạp. Lúc ấy chỉ đường tới trang thật, đừng để hiện trang vỡ. */
+if (location.protocol === 'data:') addEventListener('DOMContentLoaded', function () {
+  var d = document.createElement('div');
+  d.setAttribute('role', 'alert');
+  d.setAttribute('style', 'position:fixed;inset:0;z-index:2147483000;overflow:auto;display:grid;place-content:center;gap:14px;padding:24px;background:#1f0d08;color:#f6ebd3;font:400 18px/1.55 "Segoe UI",system-ui,sans-serif;text-align:left');
+  d.innerHTML = '<b style="font-size:26px;line-height:1.3;color:#ffcf8a;max-width:20em">Đây mới là bản chụp, chưa phải trang thật</b><span style="max-width:30em">Cửa sổ xem nhanh này không chạy được cảnh 3D và các nút bấm.</span><span style="max-width:30em">Để vào trang thật: mở thư mục <b>WebThanSoHoc</b> trên màn hình nền, rồi bấm đúp vào tệp <b>index.html</b>.</span>';
+  document.body.append(d);
+});
+</script>
+<!-- hết bản chụp -->
+<title>Thần số học: mời ngồi, để thầy xem số cho</title>
+<meta name="description" content="Cho thầy biết tên thường gọi và ngày sinh, thầy tính số chủ đạo, rút lá bài mang con số ấy, rồi đọc biểu đồ ngày sinh, bốn đỉnh cao và năm cá nhân của bạn.">
+<meta name="theme-color" content="#a81f13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a81f13'/%3E%3Ccircle cx='32' cy='32' r='25' fill='%235b3510'/%3E%3Ccircle cx='32' cy='32' r='23' fill='%23eec27a'/%3E%3Ccircle cx='32' cy='32' r='18.5' fill='%23c08637'/%3E%3Crect x='22' y='22' width='20' height='20' rx='2' fill='%23eec27a'/%3E%3Crect x='25' y='25' width='14' height='14' fill='%23150704'/%3E%3C/svg%3E">
+<script src="../chung/chuyen-canh.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asap:wght@400;500;700&family=Lemonada:wght@600;700&display=swap">
+<link rel="stylesheet" href="kieu.css">
+<link rel="stylesheet" href="giong-doc.css">
+<script>document.documentElement.classList.add('co-js');</script>
+</head>
+<body>
+<a class="bo-qua" id="bo-qua" href="#bieu-mau">Tới ô nhập tên và ngày sinh</a>
+
+<!-- Hoa văn dùng chung cho các hình SVG trong trang -->
+<svg class="kho" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <pattern id="kham-trung" width="560" height="560" patternUnits="userSpaceOnUse"><image href="nen-trung.webp" width="560" height="560" preserveAspectRatio="none"/></pattern>
+    <pattern id="kham-trung-nho" width="150" height="150" patternUnits="userSpaceOnUse"><image href="nen-trung.webp" width="150" height="150" preserveAspectRatio="none"/></pattern>
+    <pattern id="son-mai" width="420" height="420" patternUnits="userSpaceOnUse"><image href="nen-son.webp" width="420" height="420" preserveAspectRatio="none"/></pattern>
+  </defs>
+</svg>
+
+<header class="dau-trang">
+  <a class="ten-trang ve-ban-tron" id="ve-ban-tron" href="../ban-tron/index.html"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5L8 12l6.5 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Về bàn tròn</a>
+  <nav aria-label="Các phần trong trang">
+    <a href="#cach-tinh" class="rong">Cách tính</a>
+    <a href="#cac-con-so">Các con số</a>
+  </nav>
+</header>
+
+<main id="dau">
+  <!-- Màn đầu: cảnh 3D, tờ phiếu, và lời giải số chủ đạo -->
+  <section class="san-khau" id="san-khau" data-trang="cho">
+    <picture class="anh-cho" id="anh-cho">
+      <!-- data-khung: cỡ và chỗ ngồi của thầy trong ảnh, để khung.js đặt trùng với cảnh 3D -->
+      <source media="(max-width: 899px) and (max-aspect-ratio: 100/195)" srcset="anh-cho-doc.webp" width="811" height="1545" data-khung="262 405.9 628.8">
+      <source media="(max-width: 899px) and (max-aspect-ratio: 1/1)" srcset="anh-cho-doc-thap.webp" width="1040" height="1519" data-khung="200 520.3 620.0">
+      <img src="anh-cho.webp" width="2253" height="1126" data-khung="262 1126.7 615.7" alt="Thầy bói già râu bạc, đeo kính đen tròn, ngồi xếp bằng trên sập gỗ trải chiếu, sau lưng là vách sơn son. Trước mặt thầy là đĩa đồng xu cổ và bộ bài sơn mài úp trên chiếu, bên cạnh có ngọn đèn dầu." decoding="async">
+    </picture>
+    <canvas class="canh" id="khung-canh" aria-hidden="true"></canvas>
+    <span class="the-so" id="the-so" aria-hidden="true" hidden></span>
+
+    <h1 class="loi-moi" id="loi-moi" tabindex="-1"><span>Mời ngồi, để thầy</span> <span>xem số cho</span></h1>
+
+    <form class="phieu" id="bieu-mau" novalidate aria-label="Phiếu xem số">
+      <div class="phieu-giay">
+        <noscript><p class="loi khong-js">Trang này cần JavaScript để tính số và rút lá bài. Bạn bật lên rồi tải lại trang nhé.</p></noscript>
+        <div class="o-nhap">
+          <label for="ho-ten">Tên thường gọi</label>
+          <input id="ho-ten" type="text" autocomplete="nickname" autocapitalize="words" spellcheck="false" maxlength="80" placeholder="ví dụ Hoàng Nam" aria-describedby="goi-ten loi-ho-ten">
+          <p class="goi-o" id="goi-ten">Tên mọi người hay gọi bạn. Tên và ngày sinh chỉ nằm trên máy bạn, trang không lưu và không gửi đi đâu.</p>
+          <p class="loi" id="loi-ho-ten" role="alert"></p>
+        </div>
+        <div class="o-nhap o-ngay">
+          <label for="ngay-sinh">Ngày sinh dương lịch</label>
+          <input id="ngay-sinh" type="text" inputmode="numeric" autocomplete="bday" placeholder="ngày/tháng/năm" maxlength="20" aria-describedby="loi-ngay-sinh">
+          <p class="loi" id="loi-ngay-sinh" role="alert"></p>
+        </div>
+        <div class="nut-hang">
+          <button class="nut" id="nut-xem" type="submit">Xem số của tôi</button>
+          <button class="nut-chu" id="xem-thu" type="button">Xem thử với tên mẫu</button>
+        </div>
+      </div>
+    </form>
+
+    <article class="loi-giai" id="loi-giai" aria-labelledby="lg-tieu-de" hidden></article>
+    <p class="an" id="bao-tin" role="status" aria-live="polite"></p>
+  </section>
+  <script src="khung.js"></script>
+
+  <!-- Phần chi tiết, chỉ hiện khi đã có kết quả -->
+  <div id="chi-tiet" hidden>
+    <section class="khu then doc-ky" id="doc-ky" aria-labelledby="dk-tieu-de"></section>
+    <section class="khu son ten-goi" id="ten-goi" aria-labelledby="tg-tieu-de"></section>
+    <section class="khu then phep-tinh" id="phep-tinh" aria-labelledby="pt-tieu-de"></section>
+    <section class="khu then khay" id="bieu-do" aria-labelledby="bd-tieu-de"></section>
+    <section class="khu son dinh-cao" id="dinh-cao" aria-labelledby="dc-tieu-de"></section>
+    <section class="khu then nam-nay" id="nam-ca-nhan" aria-labelledby="nn-tieu-de"></section>
+  </div>
+
+  <section class="khu son cach-tinh" id="cach-tinh" aria-labelledby="ct-tieu-de">
+    <div class="khung">
+      <div class="ct-loi">
+        <h2 id="ct-tieu-de">Thầy tính thế nào</h2>
+        <p class="dan">Chỉ là phép cộng. Cộng các chữ số lại với nhau, tổng còn lớn thì cộng tiếp các chữ số của nó. Chữ cái cũng đổi ra số theo chín ngăn tủ rồi cộng y như vậy.</p>
+        <dl class="cach">
+          <div><dt>Số chủ đạo</dt><dd>Cộng mọi chữ số của ngày, tháng, năm sinh dương lịch. Tổng từ 2 tới 11 thì dừng, lớn hơn thì cộng tiếp các chữ số của tổng. Riêng tổng đúng 22 được giữ lại, viết là 22/4.</dd></div>
+          <div><dt>Con số ngày sinh</dt><dd>Chỉ lấy ngày trong tháng. Ngày 1 tới 11 giữ nguyên, ngày 22 là 22/4, các ngày khác cộng hai chữ số lại.</dd></div>
+          <div><dt>Ba con số của tên</dt><dd>Lấy tên mọi người thường gọi, bỏ dấu, Đ tính như D. Các nguyên âm A, E, I, O, U, Y cộng lại ra Tâm hồn, các phụ âm cộng lại ra Thể hiện. Trong tên Việt, Y luôn là nguyên âm. Hai số ấy rút gọn xong cộng với nhau ra Tên hoàn chỉnh, 22/4 thì tính là 4.</dd></div>
+          <div><dt>Biểu đồ ngày sinh và tên</dt><dd>Mỗi chữ số của ngày sinh, mỗi chữ cái của tên đổi ra số rồi thả vào đúng ngăn, số 0 thì bỏ qua. Ngày sinh là gốc, tên chỉ điền thêm. Có trường phái khác lại tính theo họ tên lúc khai sinh, trang này theo tên bạn được gọi mỗi ngày.</dd></div>
+          <div><dt>Giấy tờ ghi khác ngày sinh thật</dt><dd>Lấy ngày sinh thật, dương lịch. Ngày trên giấy tờ thì xem thử thêm một lượt cho biết.</dd></div>
+          <div><dt>Năm cá nhân</dt><dd>Cộng các chữ số của ngày sinh, tháng sinh và năm đang xem, rút về một số từ 1 tới 9. Nhịp của mỗi năm khép lại trước cuối năm: năm 7 hết tháng 7, năm 2, 5, 8 hết tháng 8, năm 3, 6, 9 hết tháng 9, năm 1 và 4 hết tháng 10.</dd></div>
+          <div><dt>Tuổi của bốn đỉnh cao</dt><dd>Lấy 36 trừ số chủ đạo ra tuổi của đỉnh đầu, 22/4 tính là 4, rồi cứ chín năm một đỉnh. Tuổi ở đây là năm đang xem trừ năm sinh.</dd></div>
+          <div><dt>Số của bốn đỉnh cao</dt><dd>Rút ngày, tháng, năm sinh về một chữ số. Đỉnh thứ nhất là tháng cộng ngày, thứ hai là ngày cộng năm, thứ ba là hai đỉnh trước cộng lại, thứ tư là tháng cộng năm. Hai đỉnh đầu rút về 1 tới 9, hai đỉnh sau giữ lại 10 và 11.</dd></div>
+        </dl>
+      </div>
+      <div class="tu" id="tu" role="group" aria-label="Bảng đổi chữ cái ra số"></div>
+      <div class="ten-doi" id="ten-doi"></div>
+    </div>
+  </section>
+
+  <section class="khu then kham-pha" id="cac-con-so" aria-labelledby="kp-tieu-de">
+    <div class="khung">
+      <div class="dau-khu">
+        <h2 id="kp-tieu-de">Mười một số chủ đạo</h2>
+        <p class="dan" id="kp-dan">Chọn một con số để đọc.</p>
+      </div>
+      <div class="chon-so" id="chon-so" role="group" aria-label="Chọn số chủ đạo"></div>
+      <div class="kp-doc" id="kp-doc"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="chan">
+  <div class="khung chan-moi">
+    <p id="chan-loi">Chỗ ngồi trước mặt thầy vẫn còn trống.</p>
+    <button class="nut" id="chan-nut" type="button">Xem số của tôi</button>
+  </div>
+  <div class="khung">
+    <p>Nội dung trên trang chỉ để tham khảo và giải trí, không thay cho lời khuyên chuyên môn. Thần số học là chuyện niềm tin, khoa học chưa chứng minh được con số quyết định tính người. Cách tính theo hệ của David A. Phillips và các bài giảng của Lê Đỗ Quỳnh Hương, lời văn do trang tự viết, trang không liên kết với tác giả.</p>
+    <a id="ve-cuoi" href="../ban-tron/index.html">Về bàn tròn</a>
+  </div>
+</footer>
+
+<!-- Xem một lá thật lớn kèm lời đọc kỹ, chuyển qua lại giữa các lá. Nút đóng và hàng nút dưới đứng yên, chỉ phần giữa cuộn. -->
+<dialog class="hop hop-la" id="hop-la" aria-labelledby="hl-ten">
+    <button class="dong" type="button" aria-label="Đóng"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+  <div class="hop-ruot" id="hl-cuon">
+    <div class="hl-la" id="hl-la"></div>
+    <div class="hl-chu" id="hl-doc"></div>
+  </div>
+  <div class="hl-chuyen" id="hl-chuyen"><button class="nut nut-phu" type="button" id="hl-truoc">Lá trước</button><span id="hl-dem" aria-live="polite"></span><button class="nut nut-phu" type="button" id="hl-sau">Lá sau</button></div>
+</dialog>
+<!-- Khi máy không cho tải thẳng: đưa ảnh ra để tự lưu -->
+<dialog class="hop hop-anh" id="hop-anh" aria-labelledby="ha-ten">
+  <div class="hop-ruot">
+    <button class="dong" type="button" aria-label="Đóng"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+    <h2 id="ha-ten" tabindex="-1">Lưu lá bài của bạn</h2>
+    <p>Trên điện thoại, nhấn giữ vào ảnh rồi chọn lưu. Trên máy tính, bấm chuột phải rồi chọn lưu hình ảnh.</p>
+    <div id="ha-anh"></div>
+  </div>
+</dialog>
+
+<script defer src="noi-dung.js"></script>
+<script defer src="nhan-so.js"></script>
+<script defer src="so-khac.js"></script>
+<script defer src="la-bai-ve.js"></script>
+<script defer src="la-bai.js"></script>
+<script defer src="anh-chia-se.js"></script>
+<!-- Giọng đọc: kịch bản, mục lục các đoạn đã thu, rồi bộ đọc. Thiếu bộ đọc thì trang chỉ không có nút nghe. -->
+<script defer src="kich-ban.js"></script>
+<script defer src="am-thanh/muc-luc.js"></script>
+<script defer src="giong-doc.js"></script>
+<script defer src="trang.js"></script>
+<!-- Phần 3D nạp sau, chữ và biểu mẫu dùng được ngay từ trước đó -->
+<script defer src="../thu-vien/three-0.180.js"></script>
+<script defer src="mo-hinh.js"></script>
+<script>document.write('<script defer src="tranh' + (window.Khung.nhe ? '-nho' : '') + '.js"><\/script>');</script>
+<script defer src="do-vat.js"></script>
+<script defer src="canh.js"></script>
+<script defer src="khoi-dong.js"></script>
+</body>
+</html>

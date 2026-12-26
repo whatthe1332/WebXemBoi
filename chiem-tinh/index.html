@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- bản chụp -->
+<script>
+/* Cửa sổ xem nhanh trong ứng dụng chat mở trang thành bản chụp (địa chỉ data:), các tệp 3D không được nạp. Lúc ấy chỉ đường tới trang thật, đừng để hiện trang vỡ. */
+if (location.protocol === 'data:') addEventListener('DOMContentLoaded', function () {
+  var d = document.createElement('div');
+  d.setAttribute('role', 'alert');
+  d.setAttribute('style', 'position:fixed;inset:0;z-index:2147483000;overflow:auto;display:grid;place-content:center;gap:14px;padding:24px;background:#1f0d08;color:#f6ebd3;font:400 18px/1.55 "Segoe UI",system-ui,sans-serif;text-align:left');
+  d.innerHTML = '<b style="font-size:26px;line-height:1.3;color:#ffcf8a;max-width:20em">Đây mới là bản chụp, chưa phải trang thật</b><span style="max-width:30em">Cửa sổ xem nhanh này không chạy được cảnh 3D và các nút bấm.</span><span style="max-width:30em">Để vào trang thật: mở thư mục <b>WebThanSoHoc</b> trên màn hình nền, rồi bấm đúp vào tệp <b>index.html</b>.</span>';
+  document.body.append(d);
+});
+</script>
+<!-- hết bản chụp -->
+<title>Cung hoàng đạo: thầy Sao dựng lại bầu trời hôm bạn sinh</title>
+<meta name="description" content="Cho thầy Sao biết ngày sinh, thêm giờ và nơi sinh nếu nhớ. Trang tính mặt trời, mặt trăng và cung mọc theo đúng bầu trời hôm ấy, rồi nói cho bạn nghe từng phần.">
+<meta name="theme-color" content="#0e193e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e193e'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23e6b45a' stroke-width='4'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='8' transform='rotate(-24 32 32)' fill='none' stroke='%23e6b45a' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23f5ecd7'/%3E%3C/svg%3E">
+<script src="../chung/chuyen-canh.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asap:wght@400;500;700&family=Lemonada:wght@600;700&display=swap">
+<link rel="stylesheet" href="kieu.css">
+<link rel="stylesheet" href="giong-doc.css">
+<script>document.documentElement.classList.add('co-js');</script>
+</head>
+<body>
+<a class="bo-qua" id="bo-qua" href="#bieu-mau">Tới ô nhập ngày sinh</a>
+
+<header class="dau-trang">
+  <a class="ten-trang ve-ban-tron" id="ve-ban-tron" href="../ban-tron/index.html"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5L8 12l6.5 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Về bàn tròn</a>
+  <nav aria-label="Các phần trong trang">
+    <a href="#muoi-hai-cung">Mười hai cung</a>
+  </nav>
+</header>
+
+<main id="dau">
+  <!-- Màn đầu: cảnh 3D trên gác, tờ phiếu, và bảng ba cung khi đã xem -->
+  <section class="san-khau" id="san-khau" data-trang="cho">
+    <picture class="anh-cho" id="anh-cho">
+      <!-- data-khung: cỡ và chỗ ngồi của thầy Sao trong ảnh, để khung.js đặt trùng với cảnh 3D -->
+      <source media="(max-width: 899px) and (max-aspect-ratio: 1/1)" srcset="anh-cho-doc.webp" width="900" height="1680" data-khung="250 450 760">
+      <img src="anh-cho.webp" width="2480" height="1240" data-khung="262 1240 600" alt="Thầy Sao ngồi trên gác cao giữa đêm, sau lưng là chiếc đĩa vàng vẽ bản đồ sao, bên cạnh là hỗn thiên nghi bằng đồng. Quanh đĩa là mười hai miếng vàng vẽ mười hai cung, ngoài lan can là mái ngói và trời đầy sao." decoding="async">
+    </picture>
+    <canvas class="canh" id="khung-canh" aria-hidden="true"></canvas>
+
+    <h1 class="loi-moi" id="loi-moi" tabindex="-1"><span>Xem cung hoàng đạo</span> <span>theo trời hôm bạn sinh</span></h1>
+
+    <!-- Các ô không có thuộc tính name: dù trình duyệt có tự gửi phiếu thì ngày giờ sinh cũng không lên thanh địa chỉ -->
+    <form class="phieu" id="bieu-mau" novalidate autocomplete="off" aria-label="Ngày, giờ và nơi sinh">
+      <div class="phieu-giay">
+        <noscript><p class="loi khong-js">Trang này cần JavaScript để tính bản đồ sao. Bạn bật lên rồi tải lại trang nhé.</p></noscript>
+        <div class="o-nhap o-ngay">
+          <label for="ngay-sinh">Ngày sinh dương lịch</label>
+          <input id="ngay-sinh" type="text" inputmode="numeric" autocomplete="off" placeholder="ngày/tháng/năm" maxlength="20" aria-describedby="loi-ngay-sinh">
+          <p class="loi" id="loi-ngay-sinh" role="alert"></p>
+        </div>
+        <div class="o-nhap o-gio">
+          <label for="gio-sinh">Giờ sinh, nếu nhớ</label>
+          <div class="o-buoi"><input id="gio-sinh" type="text" autocomplete="off" placeholder="ví dụ 8:30 tối" maxlength="24" aria-describedby="loi-gio-sinh goi-them"><span class="buoi" id="buoi-gio-sinh" role="status"></span></div>
+          <p class="loi" id="loi-gio-sinh" role="alert"></p>
+        </div>
+        <div class="o-nhap o-noi">
+          <label for="noi-sinh">Nơi sinh, nếu nhớ</label>
+          <select id="noi-sinh" autocomplete="off" aria-describedby="goi-them"></select>
+        </div>
+        <div class="nut-hang">
+          <button class="nut" id="nut-xem" type="submit">Xem trời của tôi</button>
+          <button class="nut-chu" id="xem-thu" type="button">Xem thử ngày mẫu</button>
+        </div>
+        <div class="toa-do" id="toa-do" hidden></div>
+        <p class="goi-o" id="goi-them"></p>
+      </div>
+    </form>
+
+    <!-- Lúc đang diễn: lời thầy Sao, năm đang lùi lại, và nút bỏ qua -->
+    <div class="loi-dan" id="loi-dan" aria-hidden="true"><div><b id="dem-nam"></b><p id="phu-de"></p></div></div>
+    <button class="nut nut-phu nut-qua" id="nut-qua" type="button" hidden>Bỏ qua, xem luôn</button>
+
+    <article class="ket-qua" id="ket-qua" aria-labelledby="kq-tieu-de" hidden></article>
+    <p class="an" id="bao-tin" role="status" aria-live="polite"></p>
+  </section>
+  <script src="khung.js"></script>
+
+  <!-- Phần đọc kỹ, chỉ hiện khi đã có kết quả -->
+  <div id="chi-tiet" hidden>
+    <section class="khu vang ban-do" id="ban-do" aria-labelledby="bd-tieu-de"></section>
+    <section class="khu cham mat-troi" id="mat-troi" aria-labelledby="mt-tieu-de"></section>
+    <section class="khu dem mat-trang" id="mat-trang" aria-labelledby="mg-tieu-de"></section>
+    <section class="khu then cung-moc" id="cung-moc" aria-labelledby="cm-tieu-de"></section>
+    <section class="khu vang nguyen-to" id="nguyen-to" aria-labelledby="nt-tieu-de"></section>
+  </div>
+
+  <section class="khu cham theo-mua" id="theo-mua" aria-labelledby="tm-tieu-de" data-doc-rieng></section>
+  <section class="khu cham muoi-hai" id="muoi-hai-cung" aria-labelledby="mh-tieu-de"></section>
+</main>
+
+<footer class="chan">
+  <div class="khung">
+    <p id="chan-loi"></p>
+    <div class="chan-hang"><button class="nut" id="chan-nut" type="button">Xem trời của tôi</button><a class="nut-chu" id="ve-cuoi" href="../ban-tron/index.html">Về bàn tròn</a></div>
+    <p class="chan-nho">Xem để vui và để ngẫm, chưa ai chứng minh được ngày sinh quyết định tính người. Chuyện sức khỏe, giấy tờ, tiền lớn thì bạn hỏi người có chuyên môn. Ngày giờ sinh của bạn không được lưu lại.</p>
+  </div>
+</footer>
+
+<script defer src="noi-dung.js"></script>
+<script defer src="tinh.js"></script>
+<script defer src="hinh.js"></script>
+<script defer src="ve-hinh.js"></script>
+<!-- Giọng đọc: chưa thu thì mục lục còn trống và không có nút nghe nào hiện ra -->
+<script defer src="kich-ban.js"></script>
+<script defer src="am-thanh/muc-luc.js"></script>
+<script defer src="giong-doc.js"></script>
+<script defer src="trang.js"></script>
+<!-- Phần 3D nạp sau, chữ và biểu mẫu dùng được ngay từ trước đó -->
+<script defer src="../thu-vien/three-0.180.js"></script>
+<script defer src="../ban-tron/tranh-sanh.js"></script>
+<script>document.write('<script defer src="../ban-tron/nguoi/hoang-dao' + (window.Khung.nhe ? '-nhe' : '') + '.js"><\/script>');</script>
+<script defer src="canh.js"></script>
+<script defer src="khoi-dong.js"></script>
+</body>
+</html>

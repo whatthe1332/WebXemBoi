@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- bản chụp -->
+<script>
+/* Cửa sổ xem nhanh trong ứng dụng chat mở trang thành bản chụp (địa chỉ data:), các tệp 3D không được nạp. Lúc ấy chỉ đường tới trang thật, đừng để hiện trang vỡ. */
+if (location.protocol === 'data:') addEventListener('DOMContentLoaded', function () {
+  var d = document.createElement('div');
+  d.setAttribute('role', 'alert');
+  d.setAttribute('style', 'position:fixed;inset:0;z-index:2147483000;overflow:auto;display:grid;place-content:center;gap:14px;padding:24px;background:#1f0d08;color:#f6ebd3;font:400 18px/1.55 "Segoe UI",system-ui,sans-serif;text-align:left');
+  d.innerHTML = '<b style="font-size:26px;line-height:1.3;color:#ffcf8a;max-width:20em">Đây mới là bản chụp, chưa phải trang thật</b><span style="max-width:30em">Cửa sổ xem nhanh này không chạy được cảnh 3D và các nút bấm.</span><span style="max-width:30em">Để vào trang thật: mở thư mục <b>WebThanSoHoc</b> trên màn hình nền, rồi bấm đúp vào tệp <b>index.html</b>.</span>';
+  document.body.append(d);
+});
+</script>
+<!-- hết bản chụp -->
+<title>Mời ngồi, bạn muốn xem gì?</title>
+<meta name="description" content="Một bàn tròn, năm thầy: Thần số học, Tarot, Chiêm tinh – Cung hoàng đạo, Tử Vi Đẩu Số, Nhân tướng học. Chọn một thầy để biết họ xem gì và cần bạn đưa gì.">
+<meta name="theme-color" content="#150704">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23150704'/%3E%3Ccircle cx='32' cy='32' r='25' fill='%23dba14a'/%3E%3Ccircle cx='32' cy='32' r='21' fill='%23a81f13'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23f6ebd3'/%3E%3C/svg%3E">
+<script src="../chung/chuyen-canh.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asap:wght@400;500;700&family=Lemonada:wght@600;700&display=swap">
+<link rel="stylesheet" href="sanh.css">
+<script>
+/* Có card đồ hoạ lo phần vẽ thì dựng cảnh 3D; không thì trang là ảnh tĩnh và danh sách năm môn, cuộn như thường. Hỏi ngay ở đây để khỏi chớp từ kiểu này sang kiểu kia. */
+(function () {
+  try {
+    if (/[?&]khong3d/.test(location.search)) return;
+    var g = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }); if (!g) return;
+    var ten = String(g.getParameter(g.RENDERER)), x = /^WebKit/.test(ten) && g.getExtension('WEBGL_debug_renderer_info'); if (x) ten = String(g.getParameter(x.UNMASKED_RENDERER_WEBGL));
+    var bo = g.getExtension('WEBGL_lose_context'); if (bo) bo.loseContext();
+    if (!/swiftshader|basic render|llvmpipe|softpipe|software/i.test(ten)) document.documentElement.classList.add('ba-chieu');
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<!-- Năm hình hiệu, cùng nét với năm ô vàng trên mặt bàn -->
+<svg class="kho" aria-hidden="true" focusable="false" width="0" height="0"><defs>
+  <symbol id="h-tarot" viewBox="-1 -1 2 2"><g fill="currentColor"><rect x="-.5" y="-.82" width="1" height="1.64" rx=".12" transform="translate(-.32) rotate(-17)"/><rect x="-.5" y="-.82" width="1" height="1.64" rx=".12" transform="translate(.3) rotate(9)" stroke="var(--nen)" stroke-width=".1"/></g><path d="M.3-.42L.4-.12.7 0 .4.12.3.42.2.12-.1 0 .2-.12z" fill="var(--nen)"/></symbol>
+  <symbol id="h-tu-vi" viewBox="-1 -1 2 2"><g fill="currentColor"><rect x="-0.86" y="-0.86" width=".36" height=".36" rx=".05"/><rect x="-0.42" y="-0.86" width=".36" height=".36" rx=".05"/><rect x="0.02" y="-0.86" width=".36" height=".36" rx=".05"/><rect x="0.46" y="-0.86" width=".36" height=".36" rx=".05"/><rect x="-0.86" y="-0.42" width=".36" height=".36" rx=".05"/><rect x="0.46" y="-0.42" width=".36" height=".36" rx=".05"/><rect x="-0.86" y="0.02" width=".36" height=".36" rx=".05"/><rect x="0.46" y="0.02" width=".36" height=".36" rx=".05"/><rect x="-0.86" y="0.46" width=".36" height=".36" rx=".05"/><rect x="-0.42" y="0.46" width=".36" height=".36" rx=".05"/><rect x="0.02" y="0.46" width=".36" height=".36" rx=".05"/><rect x="0.46" y="0.46" width=".36" height=".36" rx=".05"/><path d="M0-.42L.11-.11.42 0 .11.11 0 .42-.11.11-.42 0-.11-.11z"/></g></symbol>
+  <symbol id="h-so" viewBox="-1 -1 2 2"><path fill="currentColor" fill-rule="evenodd" d="M0.10 0.87L0.29 0.83L0.44 0.75L0.55 0.64L0.63 0.50L0.65 0.33L0.62 0.18L0.56 0.05L0.40 -0.12L0.51 -0.32L0.53 -0.51L0.47 -0.66L0.32 -0.80L0.09 -0.87L-0.17 -0.85L-0.37 -0.77L-0.46 -0.68L-0.51 -0.58L-0.52 -0.37L-0.40 -0.13L-0.60 0.13L-0.64 0.26L-0.64 0.43L-0.56 0.63L-0.40 0.77L-0.18 0.86zM0.03 0.64L-0.06 0.64L-0.14 0.59L-0.19 0.51L-0.21 0.39L-0.21 0.25L-0.17 0.14L-0.11 0.07L-0.02 0.04L0.07 0.05L0.14 0.10L0.19 0.18L0.21 0.29L0.21 0.42L0.18 0.53L0.12 0.60zM0.03 -0.26L-0.09 -0.29L-0.16 -0.42L-0.14 -0.57L-0.09 -0.63L-0.03 -0.65L0.10 -0.62L0.16 -0.49L0.14 -0.34z"/></symbol>
+  <symbol id="h-hoang-dao" viewBox="-1 -1 2 2"><g fill="none" stroke="currentColor" stroke-width=".12"><circle r=".84"/><ellipse rx=".84" ry=".3" transform="rotate(-24)"/><ellipse rx=".3" ry=".84" transform="rotate(-24)"/></g><circle r=".34" fill="var(--nen)"/><path fill="currentColor" d="M0-.38L.1-.1.38 0 .1.1 0 .38-.1.1-.38 0-.1-.1z"/></symbol>
+  <symbol id="h-nhan-tuong" viewBox="-1 -1 2 2"><g fill="currentColor"><ellipse cx="-.74" cy="-.02" rx=".15" ry=".24"/><ellipse cx=".74" cy="-.02" rx=".15" ry=".24"/><path d="M0-.92C.52-.92.72-.57.72-.11C.72.39.4.92 0 .92C-.4.92-.72.39-.72-.11C-.72-.57-.52-.92 0-.92z"/></g><path fill="none" stroke="var(--nen)" stroke-width=".115" stroke-linecap="round" stroke-linejoin="round" d="M-.53-.24Q-.34-.42-.17-.26M.17-.26Q.34-.42.53-.24M-.46-.02Q-.34.05-.22-.02M.22-.02Q.34.05.46-.02M-.02-.1L-.1.24L.08.26M-.23.5Q0 .64.23.5"/></symbol>
+</defs></svg>
+
+<main class="sanh" id="sanh" data-che-do="ban">
+  <picture class="anh-tinh"><source media="(max-aspect-ratio: 23/20)" srcset="anh-sanh-vuong.webp" width="1200" height="900"><img src="anh-sanh.webp" width="1800" height="900" alt="Gian nhà gỗ sơn son ban đêm, một ngọn đèn lồng lớn treo giữa. Quanh chiếc bàn tròn sơn mài có năm thầy ngồi xếp bằng: cô xem Tarot, thầy xem Tử Vi, thầy xem số, thầy xem sao và bà xem tướng."></picture>
+  <canvas class="canh" id="khung-canh" aria-hidden="true"></canvas>
+  <h1 class="loi-moi">Mời ngồi, bạn muốn xem gì?</h1>
+  <p class="cho-den" id="cho-den" hidden>Đang thắp đèn</p>
+  <button class="nut nut-phu ve-ban" id="ve-ban" type="button" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5L8 12l6.5 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Quay lại bàn</button>
+
+  <p class="nhac-nho">Xem để tham khảo và giải trí, không thay lời khuyên chuyên môn.</p>
+  <section class="day" id="day" aria-label="Năm thầy quanh bàn">
+    <div class="giay"><div class="giay-ruot" id="giay">
+      <div class="mo-ta loi-chao">
+        <h2>Năm thầy, năm cách xem</h2>
+        <p>Chọn một thầy để nghe họ xem gì và cần bạn đưa gì.</p>
+        <p class="nho">Xem để tham khảo và giải trí, không thay lời khuyên chuyên môn.</p>
+      </div>
+      <article class="mo-ta dang" id="mt-so" data-mon="so">
+        <div class="ten"><h2>Thần số học</h2><p class="nguoi">thầy Số</p></div>
+        <p class="xem">Cộng ngày sinh và tên gọi ra các con số, rồi đọc tính nết và nhịp từng năm theo những số ấy.</p>
+        <p class="dua"><b>Bạn cần đưa</b> Tên mọi người hay gọi và ngày sinh dương lịch.</p>
+        <div class="viec"><a class="nut" href="../mau-5-thay-boi-la-bai/index.html">Ngồi xuống với thầy Số</a></div>
+      </article>
+      <article class="mo-ta" id="mt-tarot" data-mon="tarot">
+        <div class="ten"><h2>Tarot</h2><p class="nguoi">cô Bài</p></div>
+        <p class="xem">Cô xáo bài, bạn rút vài lá, cô kể theo hình vẽ trên từng lá.</p>
+        <p class="dua"><b>Bạn cần đưa</b> Một chuyện đang phân vân, nghĩ sẵn trong đầu.</p>
+        <div class="viec"><a class="nut" href="../tarot/index.html">Ngồi xuống với cô Bài</a></div>
+      </article>
+      <article class="mo-ta" id="mt-tu-vi" data-mon="tu-vi">
+        <div class="ten"><h2>Tử Vi Đẩu Số</h2><p class="nguoi">thầy Đẩu</p></div>
+        <p class="xem">Từ giờ, ngày, tháng, năm sinh, thầy lập lá số mười hai cung rồi đọc các sao trong từng cung.</p>
+        <p class="dua"><b>Bạn cần đưa</b> Ngày sinh dương lịch, giờ sinh, nam hay nữ. Không nhớ giờ thì thầy cho xem thử vài lá.</p>
+        <div class="viec"><a class="nut" href="../tu-vi/index.html">Ngồi xuống với thầy Đẩu</a></div>
+      </article>
+      <article class="mo-ta" id="mt-hoang-dao" data-mon="hoang-dao">
+        <div class="ten"><h2>Chiêm tinh – <span class="noi">Cung hoàng đạo</span></h2><p class="nguoi">thầy Sao</p></div>
+        <p class="xem">Dựng lại bầu trời lúc bạn chào đời: mặt trời, mặt trăng ở cung nào.</p>
+        <p class="dua"><b>Bạn cần đưa</b> Ngày sinh dương lịch. Có giờ và nơi sinh thì xem thêm cung mọc.</p>
+        <div class="viec"><a class="nut" href="../chiem-tinh/index.html">Ngồi xuống với thầy Sao</a></div>
+      </article>
+      <article class="mo-ta" id="mt-nhan-tuong" data-mon="nhan-tuong">
+        <div class="ten"><h2>Nhân tướng học</h2><p class="nguoi">bà Nhân</p></div>
+        <p class="xem">Bà nặn khuôn mặt đất theo nét bạn chọn: mày, mắt, mũi, miệng, tai, rồi kể bạn nghe về từng nét.</p>
+        <p class="dua"><b>Bạn cần đưa</b> Một tấm gương để soi, rồi tự chọn nét giống mình. Không cần gửi ảnh.</p>
+        <div class="viec"><a class="nut" href="../nhan-tuong/index.html">Ngồi xuống với bà Nhân</a></div>
+      </article>
+    </div></div>
+    <nav class="nam-mon" aria-label="Chọn thầy">
+      <button class="mui" id="truoc" type="button" aria-label="Thầy bên trái"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M14.5 5L8 12l6.5 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <ul id="nam-mon">
+        <li><button type="button" data-mon="tarot" aria-describedby="mt-tarot"><span class="hieu"><svg aria-hidden="true"><use href="#h-tarot"/></svg></span><span class="ngan" aria-hidden="true">Tarot</span><span class="chu"><span class="mon">Tarot</span> <span class="mo">cô Bài</span></span></button></li>
+        <li><button type="button" data-mon="tu-vi" aria-describedby="mt-tu-vi"><span class="hieu"><svg aria-hidden="true"><use href="#h-tu-vi"/></svg></span><span class="ngan" aria-hidden="true">Tử Vi</span><span class="chu"><span class="mon">Tử Vi</span> <span class="mo">thầy Đẩu</span></span></button></li>
+        <li><button type="button" data-mon="so" aria-describedby="mt-so"><span class="hieu"><svg aria-hidden="true"><use href="#h-so"/></svg></span><span class="ngan" aria-hidden="true">Số</span><span class="chu"><span class="mon">Thần số học</span> <span class="mo">thầy Số</span></span></button></li>
+        <li><button type="button" data-mon="hoang-dao" aria-describedby="mt-hoang-dao"><span class="hieu"><svg aria-hidden="true"><use href="#h-hoang-dao"/></svg></span><span class="ngan" aria-hidden="true">Sao</span><span class="chu"><span class="mon">Chiêm tinh</span> <span class="mo">thầy Sao</span></span></button></li>
+        <li><button type="button" data-mon="nhan-tuong" aria-describedby="mt-nhan-tuong"><span class="hieu"><svg aria-hidden="true"><use href="#h-nhan-tuong"/></svg></span><span class="ngan" aria-hidden="true">Tướng</span><span class="chu"><span class="mon">Nhân tướng</span> <span class="mo">bà Nhân</span></span></button></li>
+      </ul>
+      <button class="mui" id="sau" type="button" aria-label="Thầy bên phải"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9.5 5L16 12l-6.5 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </nav>
+  </section>
+  <p class="an" id="bao-tin" role="status" aria-live="polite"></p>
+</main>
+<script defer src="sanh-trang.js" onerror="document.documentElement.classList.remove('ba-chieu')"></script>
+</body>
+</html>

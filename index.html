@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- bản chụp -->
+<script>
+/* Cửa sổ xem nhanh trong ứng dụng chat mở trang thành bản chụp (địa chỉ data:), các tệp 3D không được nạp. Lúc ấy chỉ đường tới trang thật, đừng để hiện trang vỡ. */
+if (location.protocol === 'data:') addEventListener('DOMContentLoaded', function () {
+  var d = document.createElement('div');
+  d.setAttribute('role', 'alert');
+  d.setAttribute('style', 'position:fixed;inset:0;z-index:2147483000;overflow:auto;display:grid;place-content:center;gap:14px;padding:24px;background:#1f0d08;color:#f6ebd3;font:400 18px/1.55 "Segoe UI",system-ui,sans-serif;text-align:left');
+  d.innerHTML = '<b style="font-size:26px;line-height:1.3;color:#ffcf8a;max-width:20em">Đây mới là bản chụp, chưa phải trang thật</b><span style="max-width:30em">Cửa sổ xem nhanh này không chạy được cảnh 3D và các nút bấm.</span><span style="max-width:30em">Để vào trang thật: mở thư mục <b>WebThanSoHoc</b> trên màn hình nền, rồi bấm đúp vào tệp <b>index.html</b>.</span>';
+  document.body.append(d);
+});
+</script>
+<!-- hết bản chụp -->
+<title>Mời ngồi, bạn muốn xem gì?</title>
+<meta name="description" content="Bàn tròn năm thầy: Thần số học, Tarot, Chiêm tinh – Cung hoàng đạo, Tử Vi Đẩu Số, Nhân tướng học.">
+<meta name="theme-color" content="#150704">
+<meta http-equiv="refresh" content="0; url=ban-tron/index.html">
+<style>html,body{margin:0;min-height:100%;background:#150704;color:#f6ebd3;font:18px/1.55 "Segoe UI",system-ui,sans-serif}p{margin:0;padding:24px}a{color:#ffcf8a}</style>
+</head>
+<body>
+<!-- Trang mở đầu chỉ dẫn thẳng vào bàn tròn. -->
+<p>Đang vào bàn tròn. <a href="ban-tron/index.html">Bấm vào đây nếu trang không tự chuyển.</a></p>
+</body>
+</html>
